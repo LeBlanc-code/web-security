@@ -1,0 +1,26 @@
+CLIENT-SIDE VULNERABILITIES
+->HTTP Host header Attacks
+ Before we start lets get to understand what a HTTP header is and how it works/functions.
+	A HTTP host header is a mandatory request as of HTTP/1.1. This specifies the domain name that a client (computer) wants to access. In simple terms,the Host header in an HTTP request tells the server which website the client wants to access. In many servers, this header is used to generate links (e.g., in password reset emails) or to determine which virtual host should handle the request. For example when a client wants to visit a webpage, its browser will compose a host header request as follows:
+	GET /Web-security HTTP/1.1
+	Host: "website.com"
+
+-> The main purpose of the host header is to help identify which back-end component wants to communicate with. 
+Initially, every domain was assigned an IP address, of recent due to ever growing trend for cloud based solutions several domains can be access by the same IP address. Two scenarios exist for IP address for multiple domains
+	a) Virtual Hosting:This could be multiple websites with a single owner, but it is also possible for websites with different owners to be hosted on a single, shared platform.
+	b) Routing traffic via an intermediary: This is when websites are hosted on distinct back-end servers, but all traffic between the client and servers is routed through an intermediary system. This could be a simple load balancer or a reverse proxy server of some kind.
+
+-WHAT IS HTTP HOST header Attack?
+	This is exploiting vulnerable websites that handle the value of the Host header in an unsafe way. If the server implicitly trusts the Host header, and fails to validate or escape it properly, an attacker may be able to use this input to inject harmful payloads that manipulate server-side behavior. Attacks that involve injecting a payload directly into the Host header are often known as "Host header injection" attacks. In simple analogy Imagine you live in an apartment building. The mailman delivers letters based on the apartment number written on the envelope. If a malicious neighbour scratches out your apartment number and writes their own, the mailman will deliver your letters to them. The building (server) trusts the apartment number (Host header) without checking if it really belongs to you.Some vulnerabilities of host header attacks are:
+	> Password reset poisoning: The attacker changes the Host header to their domain when requesting a password reset. The server sends the reset link containing the attacker’s domain. If the victim clicks it, the token goes to the attacker.
+	> Cache poisoning: If the server caches responses based on the Host header, an attacker can poison the cache for other users.
+	> Routing bypass: In some setups, the Host header is used to route requests to internal servers. An attacker could access internal systems by forging the header.
+
+->HOW TO PREVENT HTTP HOST HEADER ATTACKS
+	To prevent HTTP Host header attacks, the simplest approach is to avoid using the Host header altogether in server-side code. Double-check whether each URL really needs to be absolute. You will often find that you can just use a relative URL instead. This simple change can help you prevent web cache poisoning vulnerabilities in particular.
+	Other ways to prevent HTTP Host header attacks include:
+		1- Protect absolute URLs
+		2- validate the Host header
+		3- Don't support Host override headers 
+		4- Whitelist permitted domains
+for practical session on this attack visit https://portswigger.net/web-security/host-header
